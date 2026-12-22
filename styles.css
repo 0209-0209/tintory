@@ -1,0 +1,209 @@
+/* 旧PHP版の各画面のスタイルをまとめたもの */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f7fb;
+  color: #222;
+  -webkit-text-size-adjust: 100%;
+}
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+a { color: #2d6cdf; }
+
+/* ---- 共通パーツ ---- */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.06);
+  margin-bottom: 14px;
+}
+.card h2 { margin: 0 0 12px; font-size: 17px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-row { display: flex; flex-direction: column; }
+.form-row.full { grid-column: 1 / -1; }
+label { font-size: 13px; color: #555; margin-bottom: 6px; }
+input, select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #fff;
+  color: #222;
+}
+input[type="checkbox"] { width: auto; margin-right: 6px; }
+button, .action-btn, .cancel-btn {
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-family: inherit;
+}
+button, .action-btn.edit { background: #2d6cdf; color: #fff; }
+.action-btn.delete { background: #d9534f; color: #fff; }
+.cancel-btn, .sub-btn { background: #e9edf3; color: #333; }
+.error, .err {
+  background: #ffe5e5; color: #a40000; border: 1px solid #f3b6b6;
+  padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; font-size: 14px;
+}
+.msg {
+  background: #e8f5e9; color: #206b2d; border: 1px solid #b7dfbd;
+  padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; font-size: 14px;
+}
+.note { font-size: 13px; color: #666; margin-top: 8px; line-height: 1.6; }
+.empty { color: #666; }
+.back { margin-top: 16px; }
+.back a { color: #555; text-decoration: none; }
+.sub { color: #666; font-size: 14px; margin-bottom: 16px; }
+
+/* ---- 同期ボタン ---- */
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 0 12px; font-size: 13px;
+  border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; color: #374151;
+}
+.sync-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+.sync-pill.ok::before { background: #22a35a; }
+.sync-pill.warn::before { background: #e0a100; }
+.sync-pill.error::before { background: #d9534f; }
+.sync-pill.busy::before { background: #2d6cdf; }
+
+.toast {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: rgba(17,24,39,0.92); color: #fff;
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 2000;
+}
+
+/* ---- 一覧（index） ---- */
+.page-index { background: #f3f4f6; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+.title-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.page-title { margin: 0; font-size: 22px; font-weight: 700; color: #111827; white-space: nowrap; }
+.settings-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 34px; padding: 0 12px; font-size: 13px; color: #374151;
+  text-decoration: none; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px;
+}
+.category-card {
+  margin-bottom: 12px; border-radius: 18px; border: 1px solid #e5e7eb;
+  overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.category-card.freshness-today { background: #eef6ff; }
+.category-card.freshness-good { background: #f4f8ff; }
+.category-card.freshness-warn { background: #fff8e8; }
+.category-card.freshness-bad { background: #fff1f1; }
+.category-card.freshness-none { background: #f3f4f6; }
+.category-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.category-left { min-width: 0; flex: 1; }
+.category-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; color: #111827; }
+.category-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.category-latest-days { font-size: 12px; color: #4b5563; white-space: nowrap; }
+.category-toggle { width: 20px; text-align: center; color: #9ca3af; font-size: 14px; line-height: 1; }
+.exercise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 14px; }
+.exercise-item {
+  display: block; min-width: 0; padding: 11px; text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+}
+.exercise-item.is-hidden { display: none; }
+.exercise-name { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.35; color: #1f2937; }
+.empty-text { padding: 0 16px 16px; color: #6b7280; font-size: 14px; }
+
+/* ---- 種目詳細（detail） ---- */
+.page-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.title-wrap { flex: 1; min-width: 0; }
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.preset-edit-link { font-size: 12px; color: #888; text-decoration: none; white-space: nowrap; }
+.detail-header h1, h1 { font-size: 22px; margin: 0; }
+.header-link { text-decoration: none; color: #2d6cdf; font-size: 14px; white-space: nowrap; }
+.subline { color: #666; font-size: 14px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.card-head h2 { margin: 0; }
+.inline-date { display: flex; flex-direction: column; align-items: flex-start; min-width: 130px; }
+.inline-date label { font-size: 12px; color: #666; margin-bottom: 4px; }
+.inline-date input { padding: 8px 10px; font-size: 14px; }
+.picker-block { margin-bottom: 14px; }
+.picker-label { font-size: 13px; color: #555; margin-bottom: 6px; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-group + .chip-group { margin-top: 8px; }
+.chip {
+  border: 1px solid #cfd8e3; background: #fff; color: #333; border-radius: 999px;
+  padding: 9px 12px; font-size: 14px; cursor: pointer; min-width: 48px;
+}
+.chip.active { background: #2d6cdf; color: #fff; border-color: #2d6cdf; }
+.add-row { margin-top: 10px; }
+.add-row button { width: 100%; }
+.today-list { margin-top: 14px; border-top: 1px solid #eef2f7; padding-top: 12px; }
+.today-list-title { font-size: 13px; color: #555; margin-bottom: 8px; }
+.today-set-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; background: #f8fafc; border: 1px solid #e6ecf3; border-radius: 12px; margin-bottom: 8px;
+}
+.today-set-text { font-size: 14px; }
+.remove-set-btn { background: #d9534f; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+.save-row { margin-top: 14px; }
+.save-row button { width: 100%; font-size: 16px; padding: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 8px; border-bottom: 1px solid #e9edf3; text-align: left; vertical-align: top; white-space: nowrap; }
+th { color: #666; font-weight: 600; background: #fafbfd; }
+tbody tr.log-row { cursor: pointer; }
+tbody tr.log-row:active { background: #f7faff; }
+.chart-box { position: relative; width: 100%; height: 320px; }
+.chart-box.small { height: 280px; margin-top: 28px; }
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999;
+  align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+.modal { width: 100%; max-width: 360px; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+.modal h3 { margin: 0 0 10px; font-size: 18px; }
+.modal-info { font-size: 14px; color: #555; margin-bottom: 14px; line-height: 1.6; }
+.modal-actions { display: grid; gap: 10px; }
+
+/* ---- プリセット編集 ---- */
+.top-links { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.top-links a { text-decoration: none; color: #2d6cdf; font-size: 14px; }
+.preset-group { margin-bottom: 20px; }
+.preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---- 設定 ---- */
+.list-item { padding: 10px 0; border-bottom: 1px solid #edf1f5; font-size: 14px; }
+.list-item:last-child { border-bottom: 0; }
+.row-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+.row-form input, .row-form select { padding: 8px 10px; font-size: 14px; }
+.row-form .span2 { grid-column: 1 / 3; }
+.row-form .meta { font-size: 12px; color: #666; }
+.row-form .main-wrap { display: flex; align-items: center; font-size: 12px; color: #555; margin: 0; }
+.cat-form { grid-template-columns: 1fr 72px 1fr 1fr; }
+.cat-form .cat-name { grid-column: 1 / 3; }
+.cat-form .meta { text-align: right; }
+.cat-form .edit-btn { grid-column: 1 / 3; }
+.cat-form .delete-btn { grid-column: 3 / 5; }
+.edit-btn { background: #2d6cdf; padding: 8px 10px; border-radius: 8px; font-size: 13px; width: 100%; }
+.delete-btn { background: #d9534f; padding: 8px 10px; border-radius: 8px; font-size: 13px; width: 100%; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (min-width: 641px) {
+  .page-title { font-size: 26px; }
+  .preset-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .page-header { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
